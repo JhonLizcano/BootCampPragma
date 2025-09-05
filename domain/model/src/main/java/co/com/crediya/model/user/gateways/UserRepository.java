@@ -1,15 +1,15 @@
 package co.com.crediya.model.user.gateways;
 
 import co.com.crediya.model.user.User;
-
-import java.util.List;
+import reactor.core.publisher.Flux;
+import reactor.core.publisher.Mono;
 
 public interface UserRepository {
 
-    void saveUser(User user);
-    List<User> getAllUsers();
-    User getUserByIdentification(Long identification);
-    User editUser(User user);
-    void deleteUser(Long identification);
+    Mono<User> saveUser(User user);
+    Flux<User> getAllUsers();
+    Mono<User> getUserByIdentification(Long identification);
+    Mono<Void> deleteUser(Long identification);
+    Mono<User> getUserByMail(String mail);
 
 }
